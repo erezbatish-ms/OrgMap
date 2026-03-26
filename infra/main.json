@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.40.2.10011",
-      "templateHash": "10934736705776505327"
+      "templateHash": "14488548863826496180"
     }
   },
   "parameters": {
@@ -379,7 +379,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.40.2.10011",
-              "templateHash": "16538122827476426371"
+              "templateHash": "17031899836561529105"
             }
           },
           "parameters": {
@@ -406,7 +406,8 @@
               },
               "properties": {
                 "customSubDomainName": "[parameters('name')]",
-                "publicNetworkAccess": "Enabled"
+                "publicNetworkAccess": "Enabled",
+                "disableLocalAuth": false
               }
             },
             {
@@ -438,9 +439,9 @@
               "type": "string",
               "value": "[parameters('name')]"
             },
-            "apiKey": {
+            "id": {
               "type": "string",
-              "value": "[listKeys(resourceId('Microsoft.CognitiveServices/accounts', parameters('name')), '2024-10-01').key1]"
+              "value": "[resourceId('Microsoft.CognitiveServices/accounts', parameters('name'))]"
             }
           }
         }
@@ -469,7 +470,6 @@
             "value": {
               "database-url": "[format('postgresql+asyncpg://orgmapadmin:{0}@{1}:5432/orgmap', parameters('postgresAdminPassword'), reference(resourceId('Microsoft.Resources/deployments', 'postgresql'), '2025-04-01').outputs.fqdn.value)]",
               "redis-url": "[format('rediss://:{0}@{1}:6380/0', reference(resourceId('Microsoft.Resources/deployments', 'redis'), '2025-04-01').outputs.primaryKey.value, reference(resourceId('Microsoft.Resources/deployments', 'redis'), '2025-04-01').outputs.hostName.value)]",
-              "azure-openai-api-key": "[reference(resourceId('Microsoft.Resources/deployments', 'openai'), '2025-04-01').outputs.apiKey.value]",
               "azure-openai-endpoint": "[reference(resourceId('Microsoft.Resources/deployments', 'openai'), '2025-04-01').outputs.endpoint.value]"
             }
           }
@@ -669,6 +669,10 @@
     "keyVaultName": {
       "type": "string",
       "value": "[reference(resourceId('Microsoft.Resources/deployments', 'keyvault'), '2025-04-01').outputs.name.value]"
+    },
+    "openaiName": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'openai'), '2025-04-01').outputs.name.value]"
     }
   }
 }

@@ -79,7 +79,6 @@ module keyVault 'modules/keyvault.bicep' = {
     secrets: {
       'database-url': 'postgresql+asyncpg://orgmapadmin:${postgresAdminPassword}@${postgresql.outputs.fqdn}:5432/orgmap'
       'redis-url': 'rediss://:${redis.outputs.primaryKey}@${redis.outputs.hostName}:6380/0'
-      'azure-openai-api-key': openai.outputs.apiKey
       'azure-openai-endpoint': openai.outputs.endpoint
     }
   }
@@ -103,3 +102,4 @@ output containerRegistryLoginServer string = containerRegistry.outputs.loginServ
 output containerAppsEnvironmentId string = containerApps.outputs.environmentId
 output postgresqlFqdn string = postgresql.outputs.fqdn
 output keyVaultName string = keyVault.outputs.name
+output openaiName string = openai.outputs.name
