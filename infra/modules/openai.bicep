@@ -34,3 +34,4 @@ resource gpt4o 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = {
 
 output endpoint string = openai.properties.endpoint
 output name string = openai.name
+output apiKey string = openai.listKeys().key1

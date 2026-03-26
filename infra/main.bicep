@@ -10,9 +10,7 @@ param location string = resourceGroup().location
 @secure()
 param postgresAdminPassword string
 
-@description('The Azure OpenAI API key')
-@secure()
-param azureOpenAiApiKey string
+// Azure OpenAI API key is retrieved automatically from the deployed resource
 
 var prefix = 'orgmap-${environmentName}'
 var tags = {
@@ -81,7 +79,7 @@ module keyVault 'modules/keyvault.bicep' = {
     secrets: {
       'database-url': 'postgresql+asyncpg://orgmapadmin:${postgresAdminPassword}@${postgresql.outputs.fqdn}:5432/orgmap'
       'redis-url': 'rediss://:${redis.outputs.primaryKey}@${redis.outputs.hostName}:6380/0'
-      'azure-openai-api-key': azureOpenAiApiKey
+      'azure-openai-api-key': openai.outputs.apiKey
       'azure-openai-endpoint': openai.outputs.endpoint
     }
   }
