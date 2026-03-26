@@ -83,6 +83,7 @@ async def run_scraping_pipeline(job_id: str, company_id: str, company_name: str)
             await db.flush()
 
             # Step 5: AI hierarchy inference
+            hierarchy: list[dict] = []
             if employees:
                 logger.info(f"[{company_name}] Step 5: AI hierarchy inference...")
                 employee_data = [

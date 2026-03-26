@@ -92,7 +92,7 @@ async def update_manager(
         db.add(relationship)
 
     await db.flush()
-    return {"status": "updated", "employee_id": str(employee_id), "manager_id": str(data.manager_id)}
+    return {"status": "updated", "employee_id": str(employee_id), "manager_id": str(data.manager_id) if data.manager_id else None}
 
 
 @router.delete("/employees/{employee_id}", status_code=204)
